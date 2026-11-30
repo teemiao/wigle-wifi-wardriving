@@ -32,10 +32,14 @@ jobs:
             ${{ runner.os }}-gradle-
 
       - name: Create local.properties
+        env:
+          MAPS_API_KEY: ${{ secrets.MAPS_API_KEY }}
         run: |
-          cat << 'EOF' > local.properties
-          sdk.dir=${{ env.ANDROID_HOME }}
-          MAPS_API_KEY=${{ secrets.MAPS_API_KEY }}
+          SDK_PATH="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          API_KEY="${MAPS_API_KEY:-DUMMY_MAPS_API_KEY}"
+          cat << EOF > local.properties
+          sdk.dir=${SDK_PATH}
+          MAPS_API_KEY="${API_KEY}"
           EOF
 
       - name: Grant execute permission for gradlew
